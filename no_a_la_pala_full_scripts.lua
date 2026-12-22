@@ -167,6 +167,7 @@ local function loadProfile(profile)
     return true, "Config cargada"
 end
 pcall(loadProfile, "default")
+Config.UI.Visible = true
 
 local State = {
     running = true,
@@ -202,6 +203,8 @@ local State = {
     logFilter = Config.UI.LogFilter or "",
 }
 genv.NoPalaSeniorRunning = true
+genv.NoPalaSeniorState = State
+print("[No Pala Senior] iniciando UI...")
 
 local function addConnection(conn)
     table.insert(State.connections, conn)
@@ -1639,14 +1642,20 @@ end
 local function findGuiParent(sg)
     local p
     pcall(function() if gethui then p = gethui() end end)
-    if not p then
-        pcall(function()
-            p = game:GetService("CoreGui")
-            sg.Parent = p
-        end)
-        if sg.Parent == nil then p = nil end
+    if p then
+        local ok = pcall(function() sg.Parent = p end)
+        if ok and sg.Parent then return p end
+        p = nil
     end
-    if not p then p = LocalPlayer:WaitForChild("PlayerGui"); sg.Parent = p end
+    pcall(function()
+        local cg = game:GetService("CoreGui")
+        sg.Parent = cg
+        if sg.Parent then p = cg end
+    end)
+    if not p then
+        p = LocalPlayer:WaitForChild("PlayerGui")
+        sg.Parent = p
+    end
     return p
 end
 
@@ -1662,7 +1671,12 @@ local toastGui = mk("ScreenGui", {
     Name = "NoPalaSeniorToasts", ResetOnSpawn = false, IgnoreGuiInset = true,
     DisplayOrder = 70, ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 }, nil)
-pcall(function() if gethui then toastGui.Parent = gethui() else toastGui.Parent = screen.Parent end end)
+local toastParentOk = pcall(function()
+    if gethui then toastGui.Parent = gethui() end
+end)
+if not toastParentOk or not toastGui.Parent then
+    pcall(function() toastGui.Parent = game:GetService("CoreGui") end)
+end
 if not toastGui.Parent then toastGui.Parent = screen end
 State.toastGui = toastGui
 
@@ -1715,9 +1729,9 @@ local pingL = label(header, "PING 0", 10, C.sub, Enum.Font.Code)
 pingL.Size = UDim2.fromOffset(56, 20); pingL.Position = UDim2.new(1, -126, 0, 12); pingL.TextXAlignment = Enum.TextXAlignment.Right
 
 local minBtn = mk("TextButton", {
-    Size = UDim2.fromOffset(26, 26), Position = UDim2.new(1, -34, 0, 9),
-    BackgroundColor3 = C.card2, BorderSizePixel = 0, AutoButtonColor = false,
-    Text = "–", TextColor3 = C.text, Font = Enum.Font.GothamBold, TextSize = 18,
+    Name = "CloseMenu", Size = UDim2.fromOffset(26, 26), Position = UDim2.new(1, -34, 0, 9),
+    BackgroundColor3 = C.accent, BorderSizePixel = 0, AutoButtonColor = false,
+    Text = "X", TextColor3 = Color3.fromRGB(255, 255, 255), Font = Enum.Font.GothamBlack, TextSize = 13,
 }, header)
 addCorner(minBtn, 8)
 
@@ -1761,7 +1775,8 @@ local function selectTab(name)
     end
 end
 for name, t in pairs(UI.tabs) do
-    t.btn.Activated:Connect(function() selectTab(name) end)
+    local tabName = name
+    t.btn.Activated:Connect(function() selectTab(tabName) end)
 end
 selectTab("Farm")
 
@@ -1819,11 +1834,11 @@ logFilter:GetPropertyChangedSignal("Text"):Connect(function()
 end)
 
 local floatBtn = mk("TextButton", {
-    Name = "MenuFloat", Size = UDim2.fromOffset(84, 34), Position = UDim2.new(0, 16, 0, 16),
-    BackgroundColor3 = C.panel, BorderSizePixel = 0, AutoButtonColor = false, Visible = false,
-    Text = "MENÚ", TextColor3 = C.text, Font = Enum.Font.GothamBold, TextSize = 12,
+    Name = "MenuFloat", Size = UDim2.fromOffset(110, 38), Position = UDim2.new(0, 16, 0, 16),
+    BackgroundColor3 = C.accent, BorderSizePixel = 0, AutoButtonColor = false, Visible = false,
+    Text = "ABRIR MENÚ", TextColor3 = Color3.fromRGB(255, 255, 255), Font = Enum.Font.GothamBlack, TextSize = 12,
 }, screen)
-addCorner(floatBtn, 10)
+addCorner(floatBtn, 12)
 addStroke(floatBtn, C.accent, 1.6, 0.1)
 
 local hud = mk("Frame", {
@@ -2947,8 +2962,9 @@ SyncUI()
 log("ok", "No Pala Senior Suite iniciada · Delta/Fluxus/Xeno")
 log("info", string.format("Perfil %s · %s", State.profileName, FileOk and "JSON en disco" or "memoria"))
 if Config.Utility.HUD ~= false then
-    notify("No Pala Senior", "UI lista · Panic key: " .. tostring(Config.Keybinds.Panic or "P"), Color3.fromRGB(234, 48, 54))
+    notify("No Pala Senior", "UI lista · Cerrar: X · Abrir: botón rojo · Panic: " .. tostring(Config.Keybinds.Panic or "P"), Color3.fromRGB(234, 48, 54))
 end
+print("[No Pala Senior] lista · UI abierta · cerrar con X · reabrir con botón ABRIR MENÚ")
 
 local function cleanup()
     if not State.running then return end
