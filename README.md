@@ -1,35 +1,40 @@
-# no a la pala full scripts
+# No Pala Senior Suite · Blox Fruits
 
-Script de **Blox Fruits** para Delta, Madium y Real.
+Script Luau completo para Delta, Fluxus, Xeno, Madium o Real. UI 100% nativa de Roblox, sin librerías externas.
 
-## Funciones
+## Cómo usar
 
-- **Auto Farm** con **INF RANGE** activado por defecto: engancha NPCs de todo el mapa y se teletransporta a pegarles.
-- **Se mantiene arriba del NPC** (`STAY_ABOVE = true`, `FARM_HEIGHT = 16` studs) y lo mira de frente para que no lo mate mientras farmea.
-- **Auto combate**: al encender Auto Farm equipa solo la herramienta `Combat` (o la primera herramienta de la mochila) y la re-equipa cada 2,5 s.
-- **Auto Quest**: va al quest giver, abre el diálogo y acepta la misión; si el diálogo no aparece, usa el remoto `StartQuest` como respaldo.
-- **Auto Stats**: reparte los puntos con `AddPoint` en Melee, Defense, Sword, Gun, Blox Fruit o Reparto.
-- **Selector de Zona**: `Auto` o cualquier quest giver detectado.
-- **Auto Collect** y **Fruit Finder** con detección de atascos.
-- **Panel renovado** «no a la pala full scripts»: tarjeta principal de Auto Farm con indicador de estado, barra de estado con contador de kills, switches animados, filas de selección para stat y zona, tiles para Collect/Frutas. Se minimiza con el botón `–` y se reabre con el botón flotante del letrero; se arrastra desde el encabezado.
-- Anti-AFK incluido.
-
-## Uso
-
-1. Abre Blox Fruits en Roblox.
-2. Copia todo el contenido de `no_a_la_pala_full_scripts.lua` en tu ejecutor y ejecútalo.
-3. Enciende `AUTO FARM`: equipa combate solo, acepta la misión y empieza a farmear arriba de los NPCs. `AUTO QUEST` e `INF RANGE` ya vienen encendidos.
-4. `AUTO STATS` se activa aparte y el stat objetivo se cambia con el botón `STATS`.
-5. Para cambiar de isla usa `ZONA` o deja `Auto`.
+1. Copiá todo el contenido de `no_a_la_pala_full_scripts.lua`.
+2. Pegalo en el ejecutor con Blox Fruits abierto y ejecutalo.
+3. El panel de 520×420 aparece centrado. Se arrastra desde el header y se redimensiona desde la esquina.
+4. El botón `–` oculta la ventana y deja el botón flotante `MENÚ`.
 
 ## Loader desde GitHub
 
-Sube este repo como público y reemplaza `USUARIO` y `REPO`:
-
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/USUARIO/REPO/main/no_a_la_pala_full_scripts.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/lordsofthesea2-sudo/mio/main/no_a_la_pala_full_scripts.lua"))()
 ```
 
-## Configuración
+## Tabs
 
-Todo lo ajustable está en la tabla `CONFIG` al inicio del script: rango de farm, `INF_RANGE`, radio de zona, teclas de skills, tiempos de misión, stats y recolección.
+- **Farm:** Auto Farm, Auto Quest, selector de isla/modo/ruta, altura sobre el NPC, rango, Inf Range, delay, intervalo de misión, Auto Fruit Farm con rareza y acción, Auto Raid, filtro party, Auto Materials, Auto Bounty.
+- **Combat:** Aimbot con FOV/smoothing/predicción, prioridad de objetivo, Kill Aura, Auto Dodge, Auto Parry, Auto Skill con rotación e intervalo, Auto Combo configurable.
+- **Movement:** Speed, Fly, Noclip, teleport a isla/NPC/boss/fruta/cofre, Server Hop por jugadores y región.
+- **Visuals:** ESP de jugadores, frutas, cofres, NPCs, bosses y barcos con cajas, tracers, vida, nombre y distancia; waypoints custom con TP.
+- **Utility:** Auto Rejoin con backoff, Anti-AFK, Auto Claim, Auto Trade (accept/decline/smart), Auto Chat, HUD flotante, stats en vivo y perfiles JSON.
+- **Config:** guardar/cargar/reset de config, centrar ventana, reset tamaño, gestor de keybinds y Panic.
+
+## Teclas por defecto
+
+- `P` — Panic: apaga todas las features.
+- `V` — Speed · `F` — Fly · `N` — Noclip · `E` — Aimbot · `R` — Kill Aura.
+
+Reasignables desde **Config → GESTOR DE KEYBINDS**.
+
+## Datos editables
+
+Los nombres del juego están en `GameData` al inicio: `IslandCenters`, `EnemyFolders`, `Remotes`, `FruitRarities`, `Keys`, etc.
+
+## Perfiles
+
+`Config` se serializa a JSON con `writefile`/`readfile` si el executor los expone; si no, queda en `getgenv().NoPalaMemoryConfig`. Nombre de archivo: `nopala_senior_<perfil>.json`.
